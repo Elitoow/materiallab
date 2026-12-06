@@ -1,0 +1,22 @@
+{
+  "name": "materiallab",
+  "version": "0.1.0-experimental",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "test": "node --test tests/texture-diagnostics.test.js tests/material-binding.test.js tests/local-server.test.js tests/material-config.test.js tests/orm-mapping.test.js tests/material-presets.test.js",
+    "test:browser": "npm run build && node --test tests/browser.test.js tests/compare.browser.test.js && npm run build:pages && node --test tests/subpath.browser.test.js",
+    "build:pages": "vite build --base=/materiallab/",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "serve": "node scripts/serve-local.js"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "vite": "8.4.1"
+  }
+}

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#171b1c" />
+    <meta name="description" content="A browser-based PBR material inspection, visualization and comparison toolkit for game development." />
+    <title>MaterialLab — PBR Inspection Studio</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="MaterialLab home">
+          <span class="brand-mark">M<span>·</span>L</span>
+          <span class="brand-copy"><strong>MaterialLab</strong><small>Surface inspection studio</small></span>
+        </a>
+        <div class="topbar-meta">
+          <span class="offline-pill"><i></i> LOCAL SESSION</span>
+          <button class="quiet-button" id="reset-all" type="button">Reset workspace</button>
+        </div>
+      </header>
+      <main>
+        <section class="page-heading">
+          <div>
+            <p class="eyebrow">PBR / MATERIAL INSPECTION</p>
+            <h1>Material workspace</h1>
+            <p class="heading-copy">Inspect texture maps under controlled light. Files stay in this browser session.</p>
+          </div>
+          <button class="primary-button" id="load-demo" type="button"><span>＋</span> Load selected preset</button>
+        </section>
+        <div class="workspace">
+          <aside class="panel map-panel" aria-labelledby="maps-title">
+            <div class="panel-heading">
+              <div><p class="eyebrow">INPUTS</p><h2 id="maps-title">Texture maps</h2></div>
+              <span class="count-chip" id="map-count">5 map roles + ORM</span>
+            </div>
+            <p class="panel-intro">PNG and JPEG · up to 4,096 px · 32 MiB per file</p>
+            <div class="material-target" role="group" aria-label="Choose material to edit">
+              <span>EDIT MATERIAL</span>
+              <button type="button" class="target-button active" data-target="A" aria-pressed="true">A</button>
+              <button type="button" class="target-button" data-target="B" aria-pressed="false">B</button>
+            </div>
+            <div id="map-slots" class="map-slots"></div>
+            <div class="orm-import-row"><div><strong>Packed ORM</strong><small>R = AO · G = Roughness · B = Metallic</small><span id="orm-status">No packed map loaded</span></div><div class="orm-actions"><span id="orm-dimensions"></span><label class="upload-button" for="orm-input">Choose ORM<input id="orm-input" type="file" accept="image/png,image/jpeg,.png,.jpg,.jpeg" hidden></label><button type="button" class="text-button" id="clear-orm">Clear</button></div></div>
+            <div class="panel-footnote"><span class="info-mark">i</span><span>Local files are decoded in memory and never uploaded.</span></div>
+          </aside>
+          <section class="panel viewport-panel" aria-labelledby="viewport-title">
+            <div class="viewer-heading">
+              <div><p class="eyebrow">LIVE COMPARISON <span class="eyebrow-divider">/</span> LIGHTS AND CAMERA SYNCED</p><h2 id="viewport-title">Material response</h2></div>
+              <span class="render-state"><i></i> WEBGL READY</span>
+            </div>
+            <div class="compare-toolbar">
+              <div class="view-toolbar" role="group" aria-label="Reference geometry">
+                <span class="toolbar-label">SHAPE</span>
+                <button class="shape-button active" type="button" data-geometry="sphere" aria-pressed="true">Sphere</button>
+                <button class="shape-button" type="button" data-geometry="cube" aria-pressed="false">Cube</button>
+                <button class="shape-button" type="button" data-geometry="plane" aria-pressed="false">Plane</button>
+              </div>
+              <div class="export-actions"><button type="button" id="export-config">Export JSON</button><label class="upload-button" for="import-config-file">Import JSON<input id="import-config-file" type="file" accept="application/json,.json" hidden></label><button type="button" id="export-diagnostics">Export diagnostics</button></div>
+            </div>
+            <div class="compare-grid">
+              <section class="compare-material" data-material-panel="A" aria-labelledby="material-a-title">
+                <header><div><p class="eyebrow">MATERIAL A</p><h3 id="material-a-title">Brushed steel</h3></div><select data-sample="A" aria-label="Material A synthetic preset"></select></header>
+                <div class="viewport-wrap compare-viewport"><canvas id="scene" aria-label="Material A interactive PBR preview"></canvas><div class="view-hint"><span>DRAG</span> orbit <b>·</b> <span>SCROLL</span> zoom</div></div>
+                <footer><span data-material-maps="A">5 / 5 maps</span><span data-material-memory="A">~ 0 MiB</span></footer>
+              </section>
+              <section class="compare-material" data-material-panel="B" aria-labelledby="material-b-title">
+                <header><div><p class="eyebrow">MATERIAL B</p><h3 id="material-b-title">Weathered wood</h3></div><select data-sample="B" aria-label="Material B synthetic preset"></select></header>
+                <div class="viewport-wrap compare-viewport"><canvas id="scene-b" aria-label="Material B interactive PBR preview"></canvas><div class="view-hint"><span>DRAG</span> orbit <b>·</b> <span>SCROLL</span> zoom</div></div>
+                <footer><span data-material-maps="B">5 / 5 maps</span><span data-material-memory="B">~ 0 MiB</span></footer>
+              </section>
+            </div>
+            <div class="compare-summary"><span>ACTIVE MAPS <strong id="active-map-count">5 / 5</strong></span><span>GPU MEMORY EST. <strong id="memory-estimate">~ 0 MiB</strong></span></div>
+            <div class="viewport-loading" id="webgl-error" role="status" hidden>WebGL is unavailable in this browser.</div>
+            <p class="comparison-note" id="material-name">Both surfaces are rendered independently. Camera and light settings are shared.</p>
+          </section>
+          <aside class="panel inspector-panel" aria-labelledby="inspector-title">
+            <div class="panel-heading">
+              <div><p class="eyebrow">INSPECTOR</p><h2 id="inspector-title">Material controls</h2></div>
+              <button class="icon-button" id="reset-material" type="button" aria-label="Reset material controls" title="Reset controls">↺</button>
+            </div>
+            <div class="control-section">
+              <h3>Surface</h3>
+              <label class="color-control" for="base-tint"><span>Base tint</span><input id="base-tint" type="color" value="#a65f3c" aria-label="Base color tint"></label>
+              <label class="range-control" for="normal-strength"><span>Normal strength <output id="normal-strength-value">1.0</output></span><input id="normal-strength" type="range" min="0" max="2" step="0.05" value="1"></label>
+              <label class="range-control" for="roughness-value"><span>Roughness <output id="roughness-value-value">0.72</output></span><input id="roughness-value" type="range" min="0" max="1" step="0.01" value="0.72"></label>
+              <label class="range-control" for="metalness-value"><span>Metalness <output id="metalness-value-value">0.68</output></span><input id="metalness-value" type="range" min="0" max="1" step="0.01" value="0.68"></label>
+              <label class="range-control" for="ao-strength"><span>AO intensity <output id="ao-strength-value">0.8</output></span><input id="ao-strength" type="range" min="0" max="1" step="0.05" value="0.8"></label>
+              <label class="toggle-control" for="normal-dx"><span>DirectX normal (+Y down)</span><input id="normal-dx" type="checkbox"><i></i></label>
+            </div>
+            <div class="control-section lighting-section">
+              <h3>Lighting rig</h3>
+              <label class="range-control" for="key-light"><span>Key light <output id="key-light-value">2.4</output></span><input id="key-light" type="range" min="0" max="5" step="0.1" value="2.4"></label>
+              <label class="range-control" for="fill-light"><span>Fill light <output id="fill-light-value">1.2</output></span><input id="fill-light" type="range" min="0" max="4" step="0.1" value="1.2"></label>
+              <label class="range-control" for="environment-light"><span>Studio reflections <output id="environment-light-value">1.0</output></span><input id="environment-light" type="range" min="0" max="2" step="0.05" value="1"></label>
+              <div class="light-direction"><span class="light-icon">◉</span><span>Key angle</span><input id="light-angle" type="range" min="0" max="360" step="1" value="35" aria-label="Key light angle"><output id="light-angle-value">35°</output></div>
+            </div>
+            <div class="control-section camera-section">
+              <div class="section-heading-inline"><h3>Camera</h3><button class="text-button" id="reset-camera" type="button">Reset</button></div>
+              <div class="camera-meta"><span>Perspective</span><span>Orbit controls <b>●</b></span></div>
+            </div>
+          </aside>
+        </div>
+        <section class="panel diagnostics-panel" aria-labelledby="diagnostics-title">
+          <div class="diagnostics-header"><div><p class="eyebrow">LOCAL ANALYSIS</p><h2 id="diagnostics-title">Texture audit</h2></div><span class="audit-summary" id="audit-summary">5 synthetic maps · ready</span></div>
+          <div class="diagnostics-grid" id="diagnostics-grid"></div>
+          <div class="diagnostic-warning" id="diagnostic-warning" data-diagnostic-warning hidden></div>
+        </section>
+        <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+      </main>
+      <footer class="app-footer"><span>MaterialLab · Experimental public-edition candidate</span><span>No telemetry <i>·</i> No external file transfer</span></footer>
+    </div>
+    <dialog id="map-preview" class="map-preview-dialog"><form method="dialog"><header><div><p class="eyebrow">TEXTURE VIEW</p><h2 id="map-preview-title">Texture map</h2></div><button class="icon-button" aria-label="Close preview">×</button></header><canvas id="map-preview-canvas" width="512" height="512"></canvas><p id="map-preview-info"></p></form></dialog>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
