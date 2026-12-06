@@ -1,30 +1,32 @@
-# Experimental publication plan
+# Experimental publication record
 
-**Candidate:** MaterialLab `v0.1.0-experimental`
+**Release:** MaterialLab `v0.1.0-experimental` (pre-release)
 
-**Planned repository:** `Elitoow/materiallab`
+**Repository:** <https://github.com/Elitoow/materiallab>
 
-**Planned Pages URL:** <https://elitoow.github.io/materiallab/>
+**Live playground:** <https://elitoow.github.io/materiallab/>
 
-**Status:** private candidate; publication and deployment are not authorized in this phase.
+**Approved baseline:** `927ad6d6ef5edf53c833bc8d978638bd866384ae` (tag `v0.1.0-experimental` remains on this commit)
 
-## Candidate release gates
+**Status:** public release verified; frozen.
 
-- Owner authorization for MIT was received for project-owned code and synthetic examples; the root `LICENSE` is now applied. Keep all third-party notices separate.
-- Review dependency attribution and confirm the intended redistribution bundle. Keep third-party licenses distinct.
-- Run unit/server and Chromium tests on the exact source commit.
-- Build the Pages subpath, validate referenced assets, and verify the GitHub Pages artifact.
-- Inspect the exact public archive and its complete Git history for private reports, historical assets, credentials, machine-specific paths, and user files.
-- Verify screenshots show only the synthetic demo collection.
+## Publication gates
 
-## CI and Pages design
+- Owner authorization for MIT covers project-owned code and synthetic examples; the root `LICENSE` applies that license. Third-party notices remain separate.
+- The exact approved source commit is published on `main` and preserved by the annotated release tag.
+- Remote CI completed successfully on the approved baseline: unit/server tests, Chromium validation for root and `/materiallab/`, and static-artifact validation.
+- GitHub Pages is configured for GitHub Actions. The push deployment and a manual `workflow_dispatch` both succeeded on the approved baseline.
+- The live site returned HTTP 200. Chromium confirmed the concrete and brick presets, local texture processing, JSON exports, license notices, zero external requests, and no console or page errors.
+- The public repository archive and Chromium captures contain the approved synthetic candidate. Private provenance and licensing reports, local recovery inventory, environment-specific paths, and internal logs are excluded.
 
-`.github/workflows/ci.yml` runs unit/server tests, Chromium validation for root and `/materiallab/`, and a static-artifact check. `pages.yml` separates the build artifact from deployment and uses the same named artifact in both jobs. It is a prepared workflow only; this candidate has no remote repository and has not been deployed.
+## CI and Pages
+
+`.github/workflows/ci.yml` runs unit/server tests, Chromium validation for root and `/materiallab/`, and a static-artifact check. `pages.yml` separates the build artifact from deployment and deploys the same uploaded `github-pages` artifact. The manual Pages run completed successfully on `927ad6d6ef5edf53c833bc8d978638bd866384ae`.
 
 ## Release contents
 
-The public candidate archive should contain the app, source, tests, public documentation, dependency notices, and synthetic UI captures. Private provenance and licensing reports, local recovery inventory, environment-specific paths, and internal logs are excluded. Include a SHA-256 sums file for the exact candidate archive and capture archive.
+The pre-release attaches `MaterialLab-v0.1.0-experimental-Repository.zip`, `MaterialLab-v0.1.0-experimental-Captures.zip`, and `SHA256SUMS.txt`. The package hashes are recorded in the public manifest and were rechecked against the downloaded release assets. The private audit archive is not published.
 
-## Current state
+## Known limitations
 
-This document describes a ready local candidate, not a publication result. Repository, remote CI, Pages deployment, and release remain uncreated until the owner's separate final publication authorization.
+The app accepts PNG and JPEG textures; it is a material preview rather than a full glTF or engine validator. Advanced material models including displacement, transmission, clearcoat, anisotropy, subsurface scattering, and custom shader graphs are not implemented. Browser WebGL behavior depends on hardware and drivers. The production JavaScript bundle exceeds Vite's default 500 kB advisory threshold.

@@ -2,7 +2,7 @@
 
 **A browser-based PBR material inspection, visualization and comparison toolkit for game development.**
 
-> Planned live playground: [https://elitoow.github.io/materiallab/](https://elitoow.github.io/materiallab/) — this candidate has not been published or deployed.
+> **Live playground:** [https://elitoow.github.io/materiallab/](https://elitoow.github.io/materiallab/) — published with GitHub Pages.
 
 MaterialLab is an experimental offline-capable browser tool. It compares two independently configured PBR materials side by side. Selected image files are processed in the browser; the local server has no upload endpoint and the application makes no external network requests.
 
@@ -51,4 +51,4 @@ Chromium validation uses Playwright and exercises the built static app. Screensh
 
 ## Provenance and licensing
 
-The project-owned MaterialLab code and original synthetic demos are licensed under MIT in `LICENSE`, as authorized by the project owner. Third-party packages retain their own licenses and notices; see `THIRD_PARTY_NOTICES.md`, `licenses/THREE-MIT.txt`, and `docs/LICENSING.md`. The private provenance and licensing audit is kept outside the publication package. This candidate has not been published or deployed.
+The project-owned MaterialLab code and original synthetic demos are licensed under MIT in `LICENSE`, as authorized by the project owner. Third-party packages retain their own licenses and notices; see `THIRD_PARTY_NOTICES.md`, `licenses/THREE-MIT.txt`, and `docs/LICENSING.md`. The private provenance and licensing audit is kept outside the publication package. Release `v0.1.0-experimental` is published from the approved baseline commit `927ad6d6ef5edf53c833bc8d978638bd866384ae`.
