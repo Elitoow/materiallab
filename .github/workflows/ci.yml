@@ -29,7 +29,5 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Run browser and subpath tests
         run: npm run test:browser
-      - name: Build Pages artifact
-        run: npm run build:pages
       - name: Validate static artifact
         run: node scripts/validate-build.js

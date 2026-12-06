@@ -5,8 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
-    "test": "node --test tests/texture-diagnostics.test.js tests/material-binding.test.js tests/local-server.test.js tests/material-config.test.js tests/orm-mapping.test.js tests/material-presets.test.js",
-    "test:browser": "npm run build && node --test tests/browser.test.js tests/compare.browser.test.js && npm run build:pages && node --test tests/subpath.browser.test.js",
+    "test": "node --test tests/texture-diagnostics.test.js tests/material-binding.test.js tests/local-server.test.js tests/material-config.test.js tests/orm-mapping.test.js tests/material-presets.test.js tests/workflows.test.js",
+    "test:browser": "npm run build && node --test --test-concurrency=1 tests/browser.test.js tests/compare.browser.test.js tests/distribution-notices.test.js && npm run build:pages && node --test --test-concurrency=1 tests/subpath.browser.test.js tests/distribution-notices.test.js",
     "build:pages": "vite build --base=/materiallab/",
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1",

@@ -47,8 +47,8 @@ npm run test:browser
 npm run build
 ```
 
-Chromium validation uses Playwright and exercises the built static app. Captures and test evidence are in `captures/`; reports are in `reports/`.
+Chromium validation uses Playwright and exercises the built static app. Screenshots and public docs are in `captures/` and `docs/`; private audit reports are excluded from the release package.
 
 ## Provenance and licensing
 
-This is an experimental publication candidate, not a published project. Three.js is distributed under MIT; its notice is in `licenses/THREE-MIT.txt`. Dependency notices and limitations are in `THIRD_PARTY_NOTICES.md`. No license is currently granted for redistribution of this application's code. Do not treat this candidate as licensed for reuse until the owner confirms the code license. The private provenance and licensing audit is kept outside the publication package.
+The project-owned MaterialLab code and original synthetic demos are licensed under MIT in `LICENSE`, as authorized by the project owner. Third-party packages retain their own licenses and notices; see `THIRD_PARTY_NOTICES.md`, `licenses/THREE-MIT.txt`, and `docs/LICENSING.md`. The private provenance and licensing audit is kept outside the publication package. This candidate has not been published or deployed.

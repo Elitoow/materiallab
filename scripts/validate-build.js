@@ -14,4 +14,17 @@ for (const url of assets) {
   if (!localPath.startsWith(`${root}${path.sep}`)) throw new Error(`Build path escapes dist: ${url}`);
   await access(localPath);
 }
+const notices = [
+  ['LICENSE', 'LICENSE'],
+  ['THIRD_PARTY_NOTICES.md', 'THIRD_PARTY_NOTICES.md'],
+  ['licenses/THREE-MIT.txt', 'licenses/THREE-MIT.txt'],
+];
+for (const [distPath, sourcePath] of notices) {
+  const outputPath = path.join(root, distPath);
+  const sourceFile = path.resolve(sourcePath);
+  await access(outputPath);
+  const [outputBytes, sourceBytes] = await Promise.all([readFile(outputPath), readFile(sourceFile)]);
+  if (!outputBytes.equals(sourceBytes)) throw new Error(`Distribution notice differs from source: ${distPath}`);
+}
 process.stdout.write(`Validated ${assets.length} local JS/CSS asset references in dist/index.html; no external references found.\n`);
+process.stdout.write('Validated project MIT license, third-party notices, and Three.js license in dist.\n');

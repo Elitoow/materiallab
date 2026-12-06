@@ -21,4 +21,4 @@ The production build is static and uses bundled dependencies. WebGL must be avai
 
 ## Dependencies and licenses
 
-The exact dependency graph is in `package-lock.json`. Three.js 0.187.0 is a runtime dependency under MIT. Vite and Playwright are development tools; transitive packages declare their own licenses. See `THIRD_PARTY_NOTICES.md` and `licenses/THREE-MIT.txt`. The application code has no active public redistribution grant in this candidate.
+The exact dependency graph is in `package-lock.json`. The project-owned code and original synthetic examples are licensed under MIT in `LICENSE`, as authorized by the owner. Three.js 0.187.0 is a runtime dependency under its own MIT license. Vite and Playwright are development tools; transitive packages retain their declared licenses. See `THIRD_PARTY_NOTICES.md`, `licenses/THREE-MIT.txt`, and `docs/LICENSING.md`.

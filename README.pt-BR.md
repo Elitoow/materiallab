@@ -45,8 +45,8 @@ npm run test:browser
 npm run build:pages
 ```
 
-Os testes de navegador usam Playwright/Chromium e a build estática. Capturas e documentação pública estão em `captures/` e `docs/`.
+Os testes de navegador usam Playwright/Chromium e a build estática. Capturas e documentação pública estão em `captures/` e `docs/`; os relatórios privados de auditoria ficam fora do pacote de release.
 
 ## Dependências e licença
 
-Three.js 0.187.0 é MIT; seu aviso está em `licenses/THREE-MIT.txt`. Consulte `THIRD_PARTY_NOTICES.md` e o lockfile para dependências. Esta candidata ainda não concede uma licença de redistribuição para o código próprio. Até a confirmação do proprietário e uma release formal, não reutilize nem redistribua o código.
+O código próprio do MaterialLab e os exemplos sintéticos originais são licenciados sob MIT em `LICENSE`, conforme autorização do proprietário do projeto. Pacotes de terceiros permanecem sob suas próprias licenças e avisos; consulte `THIRD_PARTY_NOTICES.md`, `licenses/THREE-MIT.txt` e `docs/LICENSING.md`. A auditoria privada de procedência e licenciamento não faz parte do pacote de publicação. Esta candidata ainda não foi publicada nem implantada.

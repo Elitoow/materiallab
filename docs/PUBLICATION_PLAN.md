@@ -10,7 +10,7 @@
 
 ## Candidate release gates
 
-- Confirm the owner's license choice for the application code. The MIT text currently prepared for consideration is private and is not an active root `LICENSE`.
+- Owner authorization for MIT was received for project-owned code and synthetic examples; the root `LICENSE` is now applied. Keep all third-party notices separate.
 - Review dependency attribution and confirm the intended redistribution bundle. Keep third-party licenses distinct.
 - Run unit/server and Chromium tests on the exact source commit.
 - Build the Pages subpath, validate referenced assets, and verify the GitHub Pages artifact.
@@ -27,4 +27,4 @@ The public candidate archive should contain the app, source, tests, public docum
 
 ## Current state
 
-This document describes the preparation target, not a publication result. Repository, CI, Pages, and release URLs remain uncreated until a separately authorized publication action.
+This document describes a ready local candidate, not a publication result. Repository, remote CI, Pages deployment, and release remain uncreated until the owner's separate final publication authorization.
