@@ -4,6 +4,8 @@
 
 > **Live playground:** [https://elitoow.github.io/materiallab/](https://elitoow.github.io/materiallab/) — published with GitHub Pages.
 
+![MaterialLab PBR Comparison Interface](captures/materiallab-comparison-desktop-1720x1040.png)
+
 MaterialLab is an experimental offline-capable browser tool. It compares two independently configured PBR materials side by side. Selected image files are processed in the browser; the local server has no upload endpoint and the application makes no external network requests.
 
 ## Run

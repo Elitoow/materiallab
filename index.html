@@ -10,29 +10,21 @@
   </head>
   <body>
     <div class="app-shell">
-      <header class="topbar">
-        <a class="brand" href="#" aria-label="MaterialLab home">
-          <span class="brand-mark">M<span>·</span>L</span>
-          <span class="brand-copy"><strong>MaterialLab</strong><small>Surface inspection studio</small></span>
-        </a>
-        <div class="topbar-meta">
-          <span class="offline-pill"><i></i> LOCAL SESSION</span>
-          <button class="quiet-button" id="reset-all" type="button">Reset workspace</button>
-        </div>
-      </header>
       <main>
         <section class="page-heading">
           <div>
-            <p class="eyebrow">PBR / MATERIAL INSPECTION</p>
-            <h1>Material workspace</h1>
-            <p class="heading-copy">Inspect texture maps under controlled light. Files stay in this browser session.</p>
+            <h1>MaterialLab</h1>
+            <p class="heading-copy">Inspect PBR texture maps side by side under controlled light. Files stay in this browser session.</p>
           </div>
-          <button class="primary-button" id="load-demo" type="button"><span>＋</span> Load selected preset</button>
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+            <button class="quiet-button" id="reset-all" type="button">Reset workspace</button>
+            <button class="primary-button" id="load-demo" type="button">Load selected preset</button>
+          </div>
         </section>
         <div class="workspace">
           <aside class="panel map-panel" aria-labelledby="maps-title">
             <div class="panel-heading">
-              <div><p class="eyebrow">INPUTS</p><h2 id="maps-title">Texture maps</h2></div>
+              <div><h2 id="maps-title">Texture maps</h2></div>
               <span class="count-chip" id="map-count">5 map roles + ORM</span>
             </div>
             <p class="panel-intro">PNG and JPEG · up to 4,096 px · 32 MiB per file</p>
@@ -47,7 +39,7 @@
           </aside>
           <section class="panel viewport-panel" aria-labelledby="viewport-title">
             <div class="viewer-heading">
-              <div><p class="eyebrow">LIVE COMPARISON <span class="eyebrow-divider">/</span> LIGHTS AND CAMERA SYNCED</p><h2 id="viewport-title">Material response</h2></div>
+              <div><h2 id="viewport-title">Material response</h2></div>
               <span class="render-state"><i></i> WEBGL READY</span>
             </div>
             <div class="compare-toolbar">
