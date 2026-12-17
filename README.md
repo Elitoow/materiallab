@@ -54,3 +54,10 @@ Chromium validation uses Playwright and exercises the built static app. Screensh
 ## Provenance and licensing
 
 The project-owned MaterialLab code and original synthetic demos are licensed under MIT in `LICENSE`, as authorized by the project owner. Third-party packages retain their own licenses and notices; see `THIRD_PARTY_NOTICES.md`, `licenses/THREE-MIT.txt`, and `docs/LICENSING.md`. The private provenance and licensing audit is kept outside the publication package. Release `v0.1.0-experimental` is published from the approved baseline commit `927ad6d6ef5edf53c833bc8d978638bd866384ae`.
+
+## Project History
+
+- **Public release:** repository created 2026-12-06.
+- **Lineage:** Original development dates are not verified; the repository creation date is the only verified date.
+- **Last verified push:** 2026-12-16. Status: experimental.
+- **Development and AI assistance:** Most code was generated with AI coding assistants (including Codex, ChatGPT and Claude) under the owner's direction; some parts were written by the owner. Line-by-line authorship is not claimed. Owner's contribution: requirements, technical direction, domain knowledge, testing, quality evaluation, integration and decisions.
