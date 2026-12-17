@@ -47,6 +47,13 @@ npm run build:pages
 
 Os testes de navegador usam Playwright/Chromium e a build estática. Capturas e documentação pública estão em `captures/` e `docs/`; os relatórios privados de auditoria ficam fora do pacote de release.
 
+## Histórico do projeto
+
+- **Publicação:** repositório criado em 2026-12-06.
+- **Linha de origem:** As datas originais de desenvolvimento não foram verificadas; a data de criação do repositório é a única data verificada.
+- **Último push verificado:** 2026-12-16. Estado: experimental.
+- **Desenvolvimento e uso de IA:** A maior parte do código foi gerada com assistentes de IA (incluindo Codex, ChatGPT e Claude) sob a direção do autor; algumas partes foram escritas pelo autor. Não se reivindica autoria linha a linha. Contribuição do autor: requisitos, direção técnica, conhecimento do domínio, testes, avaliação de qualidade, integração e decisões.
+
 ## Dependências e licença
 
 O código próprio do MaterialLab e os exemplos sintéticos originais são licenciados sob MIT em `LICENSE`, conforme autorização do proprietário do projeto. Pacotes de terceiros permanecem sob suas próprias licenças e avisos; consulte `THIRD_PARTY_NOTICES.md`, `licenses/THREE-MIT.txt` e `docs/LICENSING.md`. A auditoria privada de procedência e licenciamento não faz parte do pacote de publicação. A release `v0.1.0-experimental` foi publicada a partir do commit aprovado `927ad6d6ef5edf53c833bc8d978638bd866384ae`.
